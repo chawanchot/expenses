@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "กระเป๋าของฉัน - บันทึกรายจ่าย",
+  "short_name": "กระเป๋าฉัน",
+  "description": "จดรายจ่ายง่ายๆ พร้อมสรุปค่าใช้จ่ายในแต่ละเดือน",
+  "lang": "th",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f6ef",
+  "theme_color": "#f8f6ef",
+  "icons": [
+    { "src": "/pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
