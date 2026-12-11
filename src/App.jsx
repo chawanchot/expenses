@@ -10,7 +10,13 @@ const CATEGORIES = [
     { key: "other", label: "อื่นๆ", icon: "＋", color: "#b0a188" },
 ];
 
-const today = () => new Date().toISOString().slice(0, 10);
+const localDateKey = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
+const today = () => localDateKey(new Date());
 const monthKey = (date) => date.slice(0, 7);
 const makeId = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
@@ -137,9 +143,11 @@ function App() {
     })).filter((category) => category.total > 0);
 
     const shiftMonth = (amount) => {
-        const date = new Date(`${selectedMonth}-01T00:00:00`);
-        date.setMonth(date.getMonth() + amount);
-        setSelectedMonth(monthKey(date.toISOString().slice(0, 10)));
+        const [year, month] = selectedMonth.split("-").map(Number);
+        const date = new Date(year, month - 1 + amount, 1);
+        setSelectedMonth(
+            `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`,
+        );
     };
 
     const saveExpense = (data) => {
